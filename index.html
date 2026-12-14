@@ -308,6 +308,66 @@
             color: #c7d4cf
         }
 
+        .atmosphere-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px
+        }
+
+        .atmosphere-card {
+            margin: 0;
+            border: 1px solid var(--line);
+            overflow: hidden
+        }
+
+        .atmosphere-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover
+        }
+
+        .atmosphere-card figcaption {
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 16px;
+            border-top: 1px solid var(--line);
+            background: var(--dark)
+        }
+
+        .atmosphere-card figcaption span {
+            color: var(--mint)
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .atmosphere-card:hover {
+                border-color: var(--mint)
+            }
+
+            .atmosphere-card:hover img {
+                filter: brightness(1.08)
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .atmosphere-card {
+                transition: border-color .25s
+            }
+
+            .atmosphere-card img {
+                transition: filter .3s
+            }
+        }
+
+        @media (max-width: 768px) {
+            .atmosphere-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
         .tags {
             display: flex;
             flex-wrap: wrap;
@@ -2987,6 +3047,34 @@
                                 class="tag">IDM</span><span class="tag">AMBIENT</span><span
                                 class="tag">EXPERIMENTAL</span></div>
                     </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="atmosphere" aria-labelledby="atmosphere-title">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <div class="mono">RX–01 / Визуальный архив</div>
+                        <h2 id="atmosphere-title" data-glitch="АТМОСФЕРА">АТМОСФЕРА</h2>
+                    </div>
+                    <div class="section-number mono">03 КАДРА</div>
+                </div>
+                <div class="atmosphere-grid">
+                    <figure class="atmosphere-card reveal">
+                        <img src="images/warehouse.png" alt="Индустриальное пространство фестиваля NO SIGNAL"
+                            loading="lazy" decoding="async">
+                        <figcaption class="mono"><span>01 / Пространство.</span>FRAME // 001</figcaption>
+                    </figure>
+                    <figure class="atmosphere-card reveal">
+                        <img src="images/stage.png" alt="Сцена фестиваля NO SIGNAL"
+                            loading="lazy" decoding="async">
+                        <figcaption class="mono"><span>02 / Звук.</span>FRAME // 002</figcaption>
+                    </figure>
+                    <figure class="atmosphere-card reveal">
+                        <img src="images/crowd.png" alt="Публика фестиваля NO SIGNAL"
+                            loading="lazy" decoding="async">
+                        <figcaption class="mono"><span>03 / Люди.</span>FRAME // 003</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
