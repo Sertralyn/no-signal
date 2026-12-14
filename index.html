@@ -1409,7 +1409,7 @@
 
         @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
             .artist:hover .artist-art {
-                transform: scale(1.085) translate(-2%, 1%)
+                transform: scale(1.10) translate(-2%, 1%)
             }
 
             .artist:hover .art-slice {
@@ -2888,6 +2888,74 @@
                 min-width: 0
             }
         }
+
+        .artist .artist-description {
+            margin-top: 7px;
+            max-width: 39ch;
+            color: var(--pale);
+            font: 14px/1.45 Arial, Helvetica, sans-serif;
+            text-transform: none;
+        }
+
+        .artist {
+            transition: border-color .35s ease, box-shadow .35s ease;
+        }
+
+        .slot {
+            border-inline-start: 2px solid rgba(145, 233, 223, .36);
+        }
+
+        .slot time {
+            position: relative;
+            border: 0;
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .slot time::before {
+            content: '';
+            position: absolute;
+            left: -17px;
+            top: 50%;
+            width: 8px;
+            height: 8px;
+            transform: translateY(-50%);
+            background: var(--mint);
+        }
+
+        .slot .mono {
+            color: var(--pale);
+            font-size: 14px;
+            line-height: 1.45;
+            letter-spacing: .045em;
+        }
+
+        .slot:first-child,
+        .slot:last-child {
+            background-color: rgba(145, 233, 223, .09);
+            border-inline-start-color: var(--mint);
+        }
+
+        .slot:last-child {
+            background-color: rgba(160, 10, 23, .18);
+            border-inline-start-color: var(--red);
+        }
+
+        .slot:last-child time::before {
+            background: var(--red);
+            outline: 1px solid var(--pale)
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .artist:hover {
+                border-color: var(--mint);
+                box-shadow: inset 0 0 0 1px var(--mint), 0 0 13px rgba(145, 233, 223, .27);
+            }
+
+            .schedule-list .slot:hover {
+                background-color: rgba(145, 233, 223, .17)
+            }
+        }
     </style>
 </head>
 
@@ -3023,6 +3091,7 @@
                         <div>
                             <h3>VOID<br>PROTOCOL</h3>
                             <p>Breakcore / Digital hardcore</p>
+                            <p class="artist-description">Рваные брейки сталкиваются с перегруженным басом и шумом.</p>
                         </div>
                     </article>
                     <article class="artist reveal"><canvas class="artist-art" data-art="red" width="640" height="640"
@@ -3031,6 +3100,7 @@
                         <div>
                             <h3>RED<br>STATIC</h3>
                             <p>Jungle / Footwork</p>
+                            <p class="artist-description">Джангловые сбивки ложатся на пружинистый ритм футворка.</p>
                         </div>
                     </article>
                     <article class="artist reveal"><canvas class="artist-art" data-art="null" width="640" height="640"
@@ -3039,6 +3109,8 @@
                         <div>
                             <h3>NULL<br>GARDEN</h3>
                             <p>IDM / Glitch</p>
+                            <p class="artist-description">Мелодия проступает сквозь щелчки и обрывки цифровых петель.
+                            </p>
                         </div>
                     </article>
                     <article class="artist reveal"><canvas class="artist-art" data-art="soft" width="640" height="640"
@@ -3047,6 +3119,8 @@
                         <div>
                             <h3>SOFT<br>FAILURE</h3>
                             <p>Ambient / Deconstructed club</p>
+                            <p class="artist-description">Длинные эмбиентные тона заполняют паузы между редкими ударами.
+                            </p>
                         </div>
                     </article>
                     <article class="artist reveal"><canvas class="artist-art" data-art="memory" width="640" height="640"
@@ -3055,6 +3129,7 @@
                         <div>
                             <h3>MEMORY<br>LEAK</h3>
                             <p>Drill 'n' bass / Experimental</p>
+                            <p class="artn">Дробные барабанные партии меняют рисунок посреди такта.</p>
                         </div>
                     </article>
                     <article class="artist reveal"><canvas class="artist-art" data-art="pale" width="640" height="640"
@@ -3063,6 +3138,8 @@
                         <div>
                             <h3>PALE<br>CIRCUIT</h3>
                             <p>Leftfield / Jungle</p>
+                            <p class="artist-description">Тяжёлый саб-бас держит пульс под ломаной джангловой
+                                перкуссией.</p>
                         </div>
                     </article>
                 </div>
@@ -3118,7 +3195,7 @@
                         <h3 id="ticket-general-title">ОБЫЧНЫЙ</h3><data class="price" value="1900">1 900 ₽</data>
                         <p>Доступ ко всем выступлениям и визуальным инсталляциям.</p><button type="button" class="btn"
                             data-buy="general" aria-describedby="ticket-general-title" aria-haspopup="dialog"
-                            aria-controls="checkout-dialog" disabled>Купить билет <span
+                            aria-controls="checkout-dialog" disabled>Купить билist-descriptioет <span
                                 aria-hidden="true">↗</span></button>
                     </article>
                     <article class="ticket featured reveal">
